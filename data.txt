@@ -1,0 +1,61 @@
+ = = = = = = = = = = 
+ SYSTEMINFO LINUX    
+ = = = = = = = = = = 
+[*] - - - Aktiv user - - - [*]
+anders
+[*] - - - Konton med shell - - - [*]
+root:x:0:0:root:/root:/usr/bin/zsh
+postgres:x:110:111:PostgreSQL administrator:/var/lib/postgresql:/bin/bash
+anders:x:1000:1000:anders,,,:/home/anders:/usr/bin/zsh
+[*] - - - Visar inloggade  användare - - - [*]
+anders   seat0        2026-12-08 13:44 (:0)
+[*] - - - Information om kernel, OS, arkitektur - - - [*]
+Linux AndersKali 6.19.14+kali-amd64 #1 SMP PREEMPT_DYNAMIC Kali 6.19.14-1+kali1 (2026-05-05) x86_64 GNU/Linux
+[*] - - - Visar värdnamn, arkitektur, OS, VM(?) m.m. - - - [*]
+ Static hostname: AndersKali
+       Icon name: computer-vm
+         Chassis: vm 💽
+      Machine ID: ca7cbd9c0a66489c84ef782620a44e72
+         Boot ID: bc49ebef2905478ea68fa86d059e87a0
+  Virtualization: oracle
+Operating System: Kali GNU/Linux Rolling
+          Kernel: Linux 6.19.14+kali-amd64
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Hardware Version: 1.2
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 1w
+[*] - - - Listar lagringsenheter - - - [*]
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   60G  0 disk 
+├─sda1   8:1    0 56.9G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0  3.1G  0 part [SWAP]
+sr0     11:0    1 1024M  0 rom  
+[*] - - - Visar IP, nätverkskort, Default Gataway - - - [*]
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:6b:53:e0 brd ff:ff:ff:ff:ff:ff
+    inet 10.0.0.1/24 scope global eth0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a00:27ff:fe6b:53e0/64 scope link proto kernel_ll 
+       valid_lft forever preferred_lft forever
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    link/ether 08:00:27:66:64:7f brd ff:ff:ff:ff:ff:ff
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic noprefixroute eth1
+       valid_lft 85448sec preferred_lft 85448sec
+    inet6 fd17:625c:f037:2:a50d:9c78:1680:ab2c/64 scope global temporary dynamic 
+       valid_lft 86028sec preferred_lft 14028sec
+    inet6 fd17:625c:f037:2:a00:27ff:fe66:647f/64 scope global dynamic mngtmpaddr noprefixroute 
+       valid_lft 86028sec preferred_lft 14028sec
+    inet6 fe80::a00:27ff:fe66:647f/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+[*] - - - Visar nätverksanslutningar & portar som lyssnar lokalt - - - [*]
+Netid State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
