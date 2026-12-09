@@ -22,6 +22,14 @@ echo -e "${GREEN}[*] --- Aktiv user --- [*]${NC}"
 echo -e "${YELLOW}$USER${NC}"
 
 echo
+echo -e "${GREEN}[*] --- ID och grupper --- [*]${NC}"
+id
+
+echo
+echo -e "${GREEN}[*] --- Systemets uptime --- [*]${NC}"
+uptime
+
+echo
 echo -e "${GREEN}[*] --- Konton med shell --- [*]${NC}"
 cat /etc/passwd | grep "sh$"
 
