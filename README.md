@@ -8,10 +8,8 @@ Mina Bash-skript och övningar från kursen.
 
 ## Anvädning
 
-Gör skriptet körbart med "cmod +u script.sh" och starta det i terminalen.
-
-```bash
-cmod +x script.sh
+Gör skriptet körbart med "cmod +u script.sh" och starta det i terminalen:
+chmod +x script.sh
 ./script.sh
 
 ## Skrämdump
