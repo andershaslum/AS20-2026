@@ -1,18 +1,7 @@
-# AS20 - Applied Script 2026
+# AS20 – Applied Script (2026)
 
-Mina Bash-skript och övningar från kursen.
+Detta repository innehåller laborationer och skript från kursen Applied Script.
 
-## Innehåll
-
-* ** 'script.sh' ** - Samlar in grundläggande systeminformation i Linux.
-
-## Anvädning
-
-Gör skriptet körbart med "cmod +u script.sh" och starta det i terminalen:
-chmod +x script.sh
-./script.sh
-
-## Skrämdump
- Dump.png visar när skriptet körs i terminalen. 
-
-![Skärmdump](dump.png) 
+# Innehåll
+- **`1-mini-linux/`** – Grundläggande Bash-skript (`script.sh`) för Linux-hantering.
+- **`2-mini-hash/`** – Kryptografiskt säker lösenords- och MD5-generator (`safe-hash.py`) samt brute-force-skript med Hashcat (`crack-hash.sh`).
