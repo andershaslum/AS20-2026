@@ -16,5 +16,6 @@ Gör skriptet körbart och starta det i terminalen:
 ```bash
 chmod +x script.sh
 ./script.sh
+```
 
 ![Körning av script.sh i terminalen](dump.png)
