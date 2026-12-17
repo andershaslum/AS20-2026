@@ -27,14 +27,14 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
    ```powershell
    python av-test.py
    ```
-2. Kör telemetri från Windows Defender i PowerSHell:
-    ```powershell
-    .\get-telemetry.ps1
-    ```
-    (Om skriptkörningen blockeras av Execution Policy, kör:)
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
-    ```
+2. **Kör telemetri från Windows Defender i PowerShell:**
+   ```powershell
+   .\get-telemetry.ps1
+   ```
+   (Om skriptkörningen blockeras av Execution Policy, kör:)
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
+   ```
 3. **Bonus 1 – VirusTotal Hash Lookup (`vt-lookup.py`):**
    Skriptet läser API-nyckeln från miljövariabeln `VT_API_KEY`, kontrollerar att inmatad sträng är en giltig 64-teckens SHA-256-hash och skickar ett GET-anrop till VirusTotals API.
    ```powershell
