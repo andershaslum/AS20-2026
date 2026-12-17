@@ -10,7 +10,8 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
 | :--- | :--- |
 | `av-test.py` | Python-skript som kontrollerar OS, beräknar SHA-256-hash för EICAR-signaturen, skapar testfilen `AV-TEST-NOT-DANGEROUS.txt` och kontrollerar om AV/EDR tar bort eller karantänsätter filen. |
 | `get-telemetry.ps1` | PowerShell-skript som hämtar de senaste händelserna (Event ID `1116` och `1117`) från Windows Defenders loggkanal. |
-| `dump-1` – `dump-6` (`.png`) | Skärmdumpar från körning, Windows Defender, Loggboken, VirusTotal och PowerShell-telemetri. |
+| `vt-lookup.py` | Bonus 1: Python-skript som slår upp en SHA-256-hash mot VirusTotals API v3 via miljövariabeln `VT_API_KEY`. |
+| `dump-1` – `dump-7` (`.png`) | Skärmdumpar från körning, Windows Defender, Loggboken, VirusTotal, PowerShell-telemetri och API-uppslag. |
 | `README.md` | Dokumentation av övningen, hur skripten körs samt loggat resultat. |
 
 ## Förutsättningar
@@ -18,6 +19,7 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
 - Windows-miljö med **Python 3** installerat.
 - Aktivt antivirus-/EDR-skydd (t.ex. **Windows Defender**).
 - PowerShell för att hämta telemetriloggar.
+- Python-paketet `requests` samt en personlig VirusTotal API-nyckel (`VT_API_KEY`) för Bonus 1.
 
 ## Hur skripten körs
 
@@ -33,7 +35,12 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
     ```powershell
     powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
     ```
-
+3. **Bonus 1 – VirusTotal Hash Lookup (`vt-lookup.py`):**
+   Skriptet läser API-nyckeln från miljövariabeln `VT_API_KEY`, kontrollerar att inmatad sträng är en giltig 64-teckens SHA-256-hash och skickar ett GET-anrop till VirusTotals API.
+   ```powershell
+   $env:VT_API_KEY = "din-api-nyckel"
+   python .\vt-lookup.py
+   ```
 
 ## Observationer
 När jag körde `av-test.py` upptäckte inte mitt AV/EDR-skydd testfilen automatiskt i realtid – filen låg kvar tills jag manuellt skannade mappen, varpå den hittades och hanterades. Som jämförelse testade en klasskompis samma skript, och hans antivirus upptäckte och tog bort filen direkt vid skapandet.
@@ -57,3 +64,6 @@ När jag körde `av-test.py` upptäckte inte mitt AV/EDR-skydd testfilen automat
 
 6. **Telemetri (`get-telemetry.ps1`):** PowerShell-skriptet hämtar och visar både detektion (1116) och karantänåtgärd (1117).
    ![Telemetri från get-telemetry.ps1](dump-6-telemetri.png)
+
+7. **VirusTotal API-uppslag (`vt-lookup.py`):** Skriptet slår upp EICAR-hashen via VirusTotals API.
+   ![VirusTotal API-uppslag med vt-lookup.py](dump-7-vt-lookup.png)
