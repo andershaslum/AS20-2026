@@ -59,7 +59,7 @@ try:
 
     if fil_innehåll == eicar_str:
         print(f"[!] Filen '{filnamn}' är fortfarande intakt. AV/EDR har inte blockerat filen.")
-        print("[!]) Ditt AV/EDR-skydd verkar vara avstängt eller har inte reagerat ännu.")
+        print("[!] Ditt AV/EDR-skydd verkar vara avstängt eller har inte reagerat ännu.")
 
 except Exception as e:
     print("[!!!] Filen kunde inte läsas.")
