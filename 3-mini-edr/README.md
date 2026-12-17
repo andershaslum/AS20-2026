@@ -25,11 +25,20 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
    ```powershell
    python av-test.py
    ```
+2. Kör telemetri från Windows Defender i PowerSHell:
+    ```powershell
+    .\get-telemetry.ps1
+    ```
+    (Om skriptkörningen blockeras av Execution Policy, kör:)
+    ```powershell
+    powershell -ExecutionPolicy Bypass -File .\get-telemetry.ps1
+    ```
 
-### Observationer
+
+## Observationer
 När jag körde `av-test.py` upptäckte inte mitt AV/EDR-skydd testfilen automatiskt i realtid – filen låg kvar tills jag manuellt skannade mappen, varpå den hittades och hanterades. Som jämförelse testade en klasskompis samma skript, och hans antivirus upptäckte och tog bort filen direkt vid skapandet.
 
-### Skärmdumpar
+## Skärmdumpar
 
 1. **Körning av `av-test.py`:** Testfilen skapas och SHA-256/VirusTotal-länk skrivs ut, men filen ligger kvar efter 6 sekunder.
    ![Körning av av-test.py](dump-1-av-test.png)
