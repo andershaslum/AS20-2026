@@ -1,18 +1,18 @@
-# AS20 - Applied Script 2026
+# Övning 1: Grundläggande systeminformation i Linux (`1-mini-linux) 
 
-Mina Bash-skript och övningar från kursen.
+Mitt första projekt i kursen *Applied Script* däre ett Bash-skript används för att samla in och presentera grundläggande systeminformation i en Linux-miljö.
 
-## Innehåll
+## Filer i projektet
 
-* ** 'script.sh' ** - Samlar in grundläggande systeminformation i Linux.
+| Filnamn | Beskrivning |
+| :--- | :--- |
+| `script.sh` | Bash-skript som samlar in och visar grundläggande systeminformation i Linux (t.ex. aktiv användare). |
+| `dump.png` | Skärmdump som visar när skriptet körs i terminalen. |
 
-## Anvädning
+## Användning
 
-Gör skriptet körbart med "cmod +u script.sh" och starta det i terminalen:
+Gör skriptet körbart och starta det i terminalen:
+
+```bash
 chmod +x script.sh
 ./script.sh
-
-## Skrämdump
- Dump.png visar när skriptet körs i terminalen. 
-
-![Skärmdump](dump.png) 
