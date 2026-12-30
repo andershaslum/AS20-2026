@@ -57,3 +57,34 @@ Ordet `kali` fanns på rad `117146` i `rockyou.txt.gz` (~14,3 miljoner lösenord
 Trots att `yescrypt` bromsar gissningstakten kraftigt jämfört med rå MD5 knäcks ett vanligt lösenord ur `rockyou.txt` ändå relativt snabbt vid en offline-attack mot `/etc/shadow`.
 
 ![Körning av crack-yescrypt.sh mot temporärt kali-konto](yescrypt.png)
+
+## Bonus 1: SSM-PIN2 (`SHA-1(MD5(pin))`)
+
+I denna bonusuppgift analyserades JavaScript-logiken i CTF-utmaningen **SSM-PIN2** (`[http://ssmarkiv.ctfchall.se:40144](http://ssmarkiv.ctfchall.se:40144)`), och ett eget Python-skript skrevs för att lösa numeriska PIN-koder utan hårdkodat facit.
+
+### 1. Analys av `func.js`
+
+Vid granskning av sidans `func.js` i webbläsarens DevTools (fliken *Network → Response*) hittades två fällor samt utmaningens verifieringslogik:
+
+- **Omkastade variabelnamn:** Koden definierar `var sha1 = CryptoJS.MD5;` och `var md5 = CryptoJS.SHA1;`. Uttrycket `md5(sha1(pin)).toString()` beräknar därför i verkligheten **`SHA-1(MD5(pin))`**, vilket också stämmer med längden på `correctHash` (40 hextecken = 160 bitar, dvs. SHA-1).
+- **Råa bytes i stället för hexsträng:** `CryptoJS.MD5(pin)` returnerar ett `WordArray`-objekt (råa bytes), inte en hexsträng. I Python motsvarar det att skicka **`.digest()`** vidare till `hashlib.sha1(...)`, inte `.hexdigest()`.
+- **Liten nyckelrymd och inget salt:** Koden kontrolleras vid `input.length >= 6` utan något salt, vilket ger $10^6 = 1\,000\,000$ möjliga sifferkombinationer (`000000`–`999999`).
+- **Flagghämtning på serversidan:** Hashjämförelsen sker i webbläsaren, men vid träff (`CORRECT!`) anropas servern via `fetch("CkEiORRyWcQZnJml9TFy_" + input)` för att hämta själva flaggan.
+
+### 2. Hur `crack-pin2.py` fungerar
+
+Skriptet `crack-pin2.py` tar målhashen som kommandoradsargument (och valfritt en egen PIN-längd, standard `6`) utan något hårdkodat facit:
+
+```bash
+./crack-pin2.py <40-teckens-sha1-hex-hash> [pin-längd]
+```
+
+- **Validering:** Kontrollerar med regex att målhashen är exakt 40 hextecken (SHA-1) och att längden är ett positivt heltal; vid ogiltig indata returneras ett tydligt felmeddelande och exitkod `1`.
+- **Mask/enumeration:** Itererar igenom alla sifferkombinationer med inledande nollor via `f"{num:0{length}d}"` (motsvarar en numerisk mask som `?d?d?d?d?d?d`).
+- **Hashkedja:** Beräknar `hashlib.sha1(hashlib.md5(candidate.encode("utf-8")).digest()).hexdigest()` och jämför mot målhashen.
+
+### 3. Resultat och slutsats
+
+Skriptet kördes mot `correctHash` från `func.js` (`724fbb027396e86ab68c116ad40fb9b6ebba09fb`) och hittade rätt 6-siffriga PIN-kod efter **685 408 försök på 0,59 sekunder** (~1,16 miljoner kandidater/s i ren Python). Resultatet verifierades direkt på utmaningssidan, som visade `CORRECT!` och returnerade flaggan. *(PIN-kod och flagga utelämnas avsiktligt ur detta publika repo.)*
+
+Övningen visar varför snabba, osaltade hashfunktioner — även kedjade som `SHA-1(MD5(pin))` — inte skyddar en kort nyckelrymd, i skarp kontrast mot en modern, minneskrävande KDF som `yescrypt` i Bonus 2.
