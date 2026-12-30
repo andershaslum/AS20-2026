@@ -44,6 +44,7 @@ Den publika nyckeln lades till under **GitHub → Settings → SSH and GPG keys*
 ```bash
 git config --global gpg.format ssh
 git config --global user.signingkey ~/.ssh/id_ed25519.pub
-git config --global commit.gpgsign true```
+git config --global commit.gpgsign true
+```
 
 Efter detta signeras nya commits automatiskt och visas med **`Verified`**-badge på GitHub (först verifierat på commit `3ab2ee2`).
