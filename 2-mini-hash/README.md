@@ -55,3 +55,5 @@ Ordet `kali` fanns på rad `117146` i `rockyou.txt.gz` (~14,3 miljoner lösenord
 - **Resultat (`john --show`):** `kali:kali` — `1 password hash cracked, 0 left`
 
 Trots att `yescrypt` bromsar gissningstakten kraftigt jämfört med rå MD5 knäcks ett vanligt lösenord ur `rockyou.txt` ändå relativt snabbt vid en offline-attack mot `/etc/shadow`.
+
+![Körning av crack-yescrypt.sh mot temporärt kali-konto](yescrypt.png)
