@@ -13,6 +13,7 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
 | `vt-lookup.py` | Bonus 1: Python-skript som slår upp en SHA-256-hash mot VirusTotals API v3 via miljövariabeln `VT_API_KEY`. |
 | `dump-1` – `dump-7` (`.png`) | Skärmdumpar från körning, Windows Defender, Loggboken, VirusTotal, PowerShell-telemetri och API-uppslag. |
 | `README.md` | Dokumentation av övningen, hur skripten körs samt loggat resultat. |
+| [`.github/workflows/malware-scan.yml`](../.github/workflows/malware-scan.yml) | Bonus 2: Ligger i repots rot och skannar hela repot med ClamAV vid `push` och `pull_request` mot `main`. |
 
 ## Förutsättningar
 
@@ -41,6 +42,17 @@ Ett projekt inom kursen *Applied Script* där antivirus- och EDR-funktioner i Wi
    $env:VT_API_KEY = "din-api-nyckel"
    python .\vt-lookup.py
    ```
+
+## Bonus 2: Automatisk malware-skanning med ClamAV (GitHub Actions)
+
+För att automatiskt upptäcka kända malware-signaturer innan kod når `main` lades workflow-filen [`.github/workflows/malware-scan.yml`](../.github/workflows/malware-scan.yml) till i repots rot (där GitHub Actions letar efter workflows).
+
+- **Vad flödet gör:** Vid varje `push` och `pull_request` mot `main` installeras ClamAV, signaturerna uppdateras med `freshclam`, och hela repot skannas rekursivt med `clamscan -r -i . --exclude-dir='^\.git$'`.
+- **Felkoder:** `exit 0` betyder att inga signaturer hittades (kontrollen passerar); `exit 1` betyder träff (jobbet misslyckas).
+- **Branch-skydd (`protect-main`):** Ett ruleset kräver att kontrollen **`ClamAV Scan`** går igenom innan en Pull Request kan mergas till `main`.
+- **Verifiering (PR #2):** Branchen `test/ci-clamav-block` gav först rött resultat i `Malware Scan #2` (kl. 12:21) när `test-eicar` fanns med, vilket blockerade merge. När testfilen togs bort slog `Malware Scan #3` (kl. 12:51) om till grönt, och PR #2 mergades till `main` (`Malware Scan #4`, commit `de9af6e`).
+- **Varför `main` passerar trots `av-test.py`:** `3-mini-edr/av-test.py` innehåller EICAR-strängen på rad 32, men EICAR-signaturen är förmodligen utformad för att träffa fristående korta testfiler som inleds med strängen (upp till 128 byte), inte strängar inbäddade i ett Python-skript.
+- **Extra app:** GitHub-appen `Semgrep Code - andershaslum` finns även installerad för statisk kodanalys på PR:er, men den är inte satt som obligatorisk kontroll — bara `ClamAV Scan` är ett krav i ruleset:et.
 
 ## Observationer
 När jag körde `av-test.py` upptäckte inte mitt AV/EDR-skydd testfilen automatiskt i realtid – filen låg kvar tills jag manuellt skannade mappen, varpå den hittades och hanterades. Som jämförelse testade en klasskompis samma skript, och hans antivirus upptäckte och tog bort filen direkt vid skapandet.
